@@ -1,0 +1,7 @@
+# Spanish build: only the settings that differ from _config.yml
+lang: es
+title: Diccionario del mixteco de San Martín Peras
+tagline: Un diccionario digital del mixteco de San Martín Peras (Tu'un Savi)
+description: "Diccionario del mixteco de San Martín Peras, lengua indígena de Oaxaca, México, con grabaciones, tono, transcripción en AFI y glosas en español e inglés."
+# This list replaces the one in _config.yml, so it repeats it and adds objects/
+exclude: [docs/, Rakefile, rakelib/, README.md, LICENSE, CITATION.cff, CODE_OF_CONDUCT.md, CONTRIBUTING.md, SECURITY.md, objects/]

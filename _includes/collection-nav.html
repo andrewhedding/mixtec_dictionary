@@ -43,7 +43,15 @@
                 {% endif %}
                 {%- endfor -%}
             </ul>
-            
+           <ul class="navbar-nav me-2">
+    <li class="nav-item">
+        {% if site.lang == "es" %}
+        <a class="nav-link" lang="en" hreflang="en" href="{{ site.root_baseurl }}{{ page.url }}">English</a>
+        {% else %}
+        <a class="nav-link" lang="es" hreflang="es" href="{{ site.root_baseurl }}/es{{ page.url }}">Español</a>
+        {% endif %}
+    </li>
+</ul> 
             {% include nav-search-lunr.html %}
             
         </div>
