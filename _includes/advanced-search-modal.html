@@ -1,12 +1,13 @@
+{%- assign t = site.data.locale[site.lang] -%}
 <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#advancedSearchModal">
-  Advanced<span class="d-none d-md-inline"> Search</span>
+  {% if site.lang == "es" %}{{ t.advanced_search }}{% else %}Advanced<span class="d-none d-md-inline"> Search</span>{% endif %}
 </button>
 <div class="modal fade" id="advancedSearchModal" tabindex="-1">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h1 class="modal-title h4" id="advancedSearchModalLabel">Advanced Search</h1>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h1 class="modal-title h4" id="advancedSearchModalLabel">{{ t.advanced_search }}</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ t.close }}"></button>
       </div>
       <div class="modal-body">
         <form id="advancedSearchForm">
@@ -19,14 +20,14 @@
                 <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
                 <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
               </svg>
-              Add Another Field
+              {{ t.add_another }}
             </button>
           </div>
         </form>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary" onclick="submitAdvancedSearch()">Search</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ t.close }}</button>
+        <button type="button" class="btn btn-primary" onclick="submitAdvancedSearch()">{{ t.search }}</button>
       </div>
     </div>
   </div>
@@ -38,22 +39,22 @@
         <div class="row align-items-center">
             <div class="col-4 col-md-2">
                 <select class="form-select form-select-sm boolean-operator" aria-label="Boolean option">
-                    <option value="AND">AND</option>
-                    <option value="OR">OR</option>
-                    <option value="NOT">NOT</option>
+                    <option value="AND">{{ t.and }}</option>
+                    <option value="OR">{{ t.or }}</option>
+                    <option value="NOT">{{ t.not }}</option>
                 </select>
             </div>
             <div class="col-5 col-md-3">
                 <select class="form-select form-select-sm field-select" aria-label="Metadata Field">
-                    <option value="all">All Fields</option>
-                    <option value="title">Title</option>
+                    <option value="all">{{ t.all_fields }}</option>
+                    <option value="title">{{ t.title }}</option>
                     {% for f in site.data.config-browse %}{% assign cap-field = f.field | capitalize %}
                     <option value="{{ f.field }}">{{ f.facet_name | default: f.display_name | default: cap-field }}</option>
                     {% endfor %}
                 </select>
             </div>
             <div class="col-10 col-md-6">
-                <input type="text" class="form-control form-control-sm search-input" aria-label="Search term" placeholder="Enter search term">
+                <input type="text" class="form-control form-control-sm search-input" aria-label="Search term" placeholder="{{ t.enter_term }}">
                 <div class="date-range-inputs">
                     <div class="date-input-group">
                         <input type="text" class="form-control form-control-sm start-date" aria-label="Start Date" placeholder="Start Date">

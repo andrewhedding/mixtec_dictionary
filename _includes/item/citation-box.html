@@ -1,3 +1,4 @@
+{%- assign t = site.data.locale[site.lang] -%}
 {% comment %}
 
     Dictionary citation box for entry pages.
@@ -7,12 +8,12 @@
 {%- assign cite_author = site.citation-author | default: site.author -%}
 {%- assign cite_head = page.orthography_tone | default: page.orthography -%}
 <div class="card">
-    <div class="card-header">How to cite this entry</div>
+    <div class="card-header">{{ t.how_cite }}</div>
     <div class="card-body">
         <p class="card-text mb-0">
             {{ cite_author }}. {{ site.time | date: "%Y" }}.
             {% if cite_head %}“{{ cite_head }}” ‘{{ page.title }}’.{% else %}“{{ page.title }}”.{% endif %}
-            In <em>{{ site.title }}</em>{% if site.organization-name %}. {{ site.organization-name }}{% endif %}.
+            {{ t.in }} <em>{{ site.title }}</em>{% if site.organization-name %}. {{ site.organization-name }}{% endif %}.
             <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a>
         </p>
     </div>

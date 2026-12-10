@@ -1,0 +1,44 @@
+field,english,spanish
+semantic_domain,Actions and activities,acciones y actividades
+semantic_domain,body parts and the body,el cuerpo y sus partes
+semantic_domain,"food, drink, and cooking","comida, bebida y cocina"
+semantic_domain,descriptions,descripciones
+semantic_domain,states of being,estados
+semantic_domain,wild animals,animales silvestres
+semantic_domain,plants and trees,plantas y árboles
+semantic_domain,kin terms,términos de parentesco
+semantic_domain,directions and locations,direcciones y ubicaciones
+semantic_domain,tools and implements,herramientas y utensilios
+semantic_domain,landscape and environment,paisaje y medio ambiente
+semantic_domain,numbers,números
+semantic_domain,clothing and cloth objects,ropa y objetos de tela
+semantic_domain,natural objects (non-living),elementos naturales (no vivos)
+semantic_domain,farming,agricultura
+semantic_domain,social events and responsibilities,eventos y cargos sociales
+semantic_domain,other,otros
+semantic_domain,people,personas
+semantic_domain,colors,colores
+semantic_domain,weather,clima
+semantic_domain,times and seasons,tiempos y temporadas
+semantic_domain,life and health,vida y salud
+semantic_domain,houses and parts of houses,la casa y sus partes
+semantic_domain,domesticated animals,animales domésticos
+semantic_domain,modern things,objetos modernos
+semantic_domain,greetings and polite expressions,saludos y expresiones de cortesía
+semantic_domain,names,nombres
+part_of_speech,noun,sustantivo
+part_of_speech,adjective,adjetivo
+part_of_speech,verb,verbo
+part_of_speech,verb (completive),verbo (completivo)
+part_of_speech,verb (continuative),verbo (continuativo)
+part_of_speech,verb (potential),verbo (potencial)
+part_of_speech,proper name,nombre propio
+part_of_speech,adverb,adverbio
+part_of_speech,preposition,preposición
+part_of_speech,quantifier,cuantificador
+part_of_speech,conjunction,conjunción
+part_of_speech,pronoun,pronombre
+part_of_speech,subordinator,subordinante
+part_of_speech,interjection,interjección
+part_of_speech,interrogative pronoun,pronombre interrogativo
+part_of_speech,determiner,determinante

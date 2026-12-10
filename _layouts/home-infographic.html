@@ -2,6 +2,7 @@
 # Home page for the SMPM dictionary (replaces the demo "boxes" layout)
 layout: page
 ---
+{%- assign t = site.data.locale[site.lang] -%}
 {%- assign entries = site.data[site.metadata] | where_exp: 'item','item.objectid' -%}
 {%- assign audio_entries = entries | where: 'display_template', 'audio' -%}
 
@@ -11,35 +12,32 @@ layout: page
 
     <div class="card mb-3">
       <div class="card-body">
-        <h2 class="card-title h5">Welcome</h2>
+        <h2 class="card-title h5">{{ t.welcome }}</h2>
         <p class="card-text">
-          This is a dictionary of <strong>San Martín Peras Mixtec</strong> (<em>Tu'un Savi</em>),
-          an Indigenous language spoken in San Martín Peras, Oaxaca, Mexico.
-          Each entry gives the headword with tone marking, its IPA transcription, English and Spanish glosses,
-          and, where available, a recording of a native speaker.
+          {{ t.intro }}
         </p>
         <p class="card-text">
-          Search for a word in Mixtec, English, or Spanish, or browse by meaning.
+          {{ t.search_prompt }}
         </p>
 
         <!-- Search box: sends the visitor to the Browse page with the search already applied -->
-        <form id="homeSearch" class="input-group mb-2" role="search" aria-label="Search the dictionary">
+        <form id="homeSearch" class="input-group mb-2" role="search" aria-label="{{ t.search_dictionary }}">
           <input type="search" id="homeSearchBox" class="form-control form-control-lg"
-                 placeholder="Search the dictionary…" aria-label="Search the dictionary">
-          <button class="btn btn-primary" type="submit">Search</button>
+                 placeholder="{{ t.search_dictionary }}…" aria-label="{{ t.search_dictionary }}">
+          <button class="btn btn-primary" type="submit">{{ t.search }}</button>
         </form>
-        <a class="btn btn-outline-secondary btn-sm" href="{{ '/browse.html' | relative_url }}">Browse all entries &raquo;</a>
-        <a class="btn btn-outline-secondary btn-sm" href="{{ '/subjects.html' | relative_url }}">Browse by semantic domain &raquo;</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{{ '/browse.html' | relative_url }}">{{ t.browse_all }} &raquo;</a>
+        <a class="btn btn-outline-secondary btn-sm" href="{{ '/subjects.html' | relative_url }}">{{ t.browse_domain }} &raquo;</a>
       </div>
     </div>
 
     <div class="card mb-3">
       <div class="card-body">
-        <h2 class="card-title h5">How to use the dictionary</h2>
+        <h2 class="card-title h5">{{ t.how_to }}</h2>
         <ul class="mb-0">
-          <li>Click the <strong>play button</strong> next to a word to hear it.</li>
-          <li>Click anywhere else on a row to open the full entry (IPA, glosses, speaker, notes).</li>
-          <li>On the Browse page you can filter by speaker and sort alphabetically.</li>
+          <li>{{ t.how_play }}</li>
+          <li>{{ t.how_row }}</li>
+          <li>{{ t.how_filter }}</li>
         </ul>
       </div>
     </div>
@@ -50,23 +48,23 @@ layout: page
 
     <div class="card mb-3">
       <div class="card-body">
-        <h2 class="card-title h5">The dictionary so far</h2>
+        <h2 class="card-title h5">{{ t.so_far }}</h2>
         <p class="card-text">
-          <span class="h4">{{ entries | size }}</span> entries<br>
-          <span class="h4">{{ audio_entries | size }}</span> with audio recordings
+          <span class="h4">{{ entries | size }}</span> {{ t.entries }}<br>
+          <span class="h4">{{ audio_entries | size }}</span> {{ t.with_audio }}
         </p>
-        <a class="btn btn-sm btn-outline-secondary" href="{{ '/browse.html#display_template:audio' | relative_url }}">Entries with audio</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ '/browse.html#display_template:audio' | relative_url }}">{{ t.entries_audio }}</a>
       </div>
     </div>
 
-    {% include index/featured-terms.html field="semantic_domain" title="Semantic domains" btn-color="primary" max=10 %}
+    {% include index/featured-terms.html field="semantic_domain" title=t.semantic_domains btn-color="primary" max=10 %}
 
     <div class="card mb-3">
       <div class="card-body">
-        <h2 class="card-title h5">About</h2>
-        <p class="card-text"><small>Compiled by Andrew Hedding, University of Washington and Ben Eischens, University of California, Los Angeles, with Jorge Curiel, Roselia Durán Cruz Natalia Gracida Cruz, and Juan Gracida Ortiz. Research assistance by Maritza Sugey Barragan Orozco, Aether Brown, Neeraj Bhogavilli, Helena
-Kaikkonen, Asa Kole, Abigail Nussbaum, Elliot Okimoto, Hannah Pierce, Amaya Saunders, Joshua Yoon, and Isabella Zarra.</small></p>
-        <a class="btn btn-sm btn-outline-secondary" href="{{ '/about.html' | relative_url }}">About the project &raquo;</a>
+        <h2 class="card-title h5">{{ t.about }}</h2>
+        <p class="card-text"><small>{% if site.lang == "es" %}{{ t.credits }}{% else %}Compiled by Andrew Hedding, University of Washington and Ben Eischens, University of California, Los Angeles, with Jorge Curiel, Roselia Durán Cruz, Natalia Gracida Cruz, and Juan Gracida Ortiz. Research assistance by Maritza Sugey Barragan Orozco, Aether Brown, Neeraj Bhogavilli, Helena
+Kaikkonen, Asa Kole, Abigail Nussbaum, Elliot Okimoto, Hannah Pierce, Amaya Saunders, Joshua Yoon, and Isabella Zarra.{% endif %}</small></p>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ '/about.html' | relative_url }}">{{ t.about_project }} &raquo;</a>
       </div>
     </div>
 

@@ -3,13 +3,14 @@
 layout: default
 item-meta: true
 ---
+{%- assign t = site.data.locale[site.lang] -%}
 {%- assign headword = page.orthography_tone | default: page.orthography -%}
 <div class="container py-3">
 
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a class="text-dark" href="{{ '/' | relative_url }}">Home</a></li>
-            <li class="breadcrumb-item"><a class="text-dark" href="{{ '/browse.html' | relative_url }}">Browse</a></li>
+            <li class="breadcrumb-item"><a class="text-dark" href="{{ '/' | relative_url }}">{{ t.home }}</a></li>
+            <li class="breadcrumb-item"><a class="text-dark" href="{{ '/browse.html' | relative_url }}">{{ t.browse }}</a></li>
             <li class="breadcrumb-item active text-dark" aria-current="page">{{ headword | default: page.title | truncatewords: 10 }}</li>
         </ol>
     </nav>
@@ -26,13 +27,13 @@ item-meta: true
 
             <!-- Verb forms (entries that merge completive / continuative / potential) -->
             {% if page.comp_ortho_tone or page.cont_ortho_tone or page.pot_ortho_tone %}
-            {%- assign aspect_list = "comp|Completive,cont|Continuative,pot|Potential" | split: "," -%}
+            {%- assign aspect_list = "comp,cont,pot" | split: "," -%}
             <div class="card mb-4 forms-card">
                 <div class="card-body">
-                    <h2 class="h5 mb-3">Forms</h2>
+                    <h2 class="h5 mb-3">{{ t.forms }}</h2>
                     {% for a in aspect_list %}
-                    {%- assign parts = a | split: "|" -%}
-                    {%- assign pre = parts[0] -%}
+                    {%- assign pre = a -%}
+                    {%- if a == "comp" -%}{%- assign aspect_name = t.completive -%}{%- elsif a == "cont" -%}{%- assign aspect_name = t.continuative -%}{%- else -%}{%- assign aspect_name = t.potential -%}{%- endif -%}
                     {%- assign f_word = pre | append: "_ortho_tone" -%}
                     {%- assign f_ipa = pre | append: "_ipa" -%}
                     {%- assign f_audio = pre | append: "_audio" -%}
@@ -40,18 +41,18 @@ item-meta: true
                     {%- assign f_note = pre | append: "_notes" -%}
                     {% if page[f_word] %}
                     <div class="form-row">
-                        <div class="form-aspect">{{ parts[1] }}</div>
+                        <div class="form-aspect">{{ aspect_name }}</div>
                         <div class="form-word">
                             <span class="form-headword">{{ page[f_word] }}</span>
                             {% if page[f_ipa] %}<span class="entry-ipa">{{ page[f_ipa] }}</span>{% endif %}
-                            {% if page[f_spk] %}<span class="form-meta">speaker {{ page[f_spk] }}</span>{% endif %}
+                            {% if page[f_spk] %}<span class="form-meta">{{ t.speaker }} {{ page[f_spk] }}</span>{% endif %}
                             {% if page[f_note] %}<div class="form-meta">{{ page[f_note] }}</div>{% endif %}
                         </div>
                         <div class="form-audio">
                             {% if page[f_audio] %}
                             <audio controls preload="metadata" class="w-100"><source src="{{ page[f_audio] | relative_url }}"></audio>
                             {% else %}
-                            <span class="text-muted fst-italic small">no recording yet</span>
+                            <span class="text-muted fst-italic small">{{ t.no_recording }}</span>
                             {% endif %}
                         </div>
                     </div>
@@ -66,12 +67,12 @@ item-meta: true
                 <div class="card-body">
                     {% include item/audio-player.html %}
                     <p class="small mb-0 mt-2 text-end">
-                        <a class="text-secondary" href="{{ page.object_location | relative_url }}" download>Download recording ({{ page.format | split: '/' | last | upcase }})</a>
+                        <a class="text-secondary" href="{{ page.object_location | relative_url }}" download>{{ t.download_recording }} ({{ page.format | split: '/' | last | upcase }})</a>
                     </p>
                 </div>
             </div>
             {% else %}
-            <p class="text-muted fst-italic mb-4">No recording is available for this entry yet.</p>
+            <p class="text-muted fst-italic mb-4">{{ t.no_recording_entry }}</p>
             {% endif %}
 
             <!-- Details -->
